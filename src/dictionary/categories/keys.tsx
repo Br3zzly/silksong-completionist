@@ -1,3 +1,4 @@
+import { mapGenie } from "../mapLinks";
 import type { TrackableCategory } from "@/dictionary/types";
 import { SimpleLocksDescription } from "@/components/descriptions";
 
@@ -39,6 +40,13 @@ export const keys: TrackableCategory = {
           completionDetails: "Sands of Karak (Far-right): Held by a corpse sitting on the right-most bench.",
           parsingInfo: { type: "sceneDataBool", internalId: ["Bellshrine_Coral", "Collectable Item Pickup"] },
           mapLink: "https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=479215",
+        },
+        {
+          name: "Simple Key #5",
+          whichAct: 2,
+          completionDetails: "Buy it from Squill in Pharloom Bay for 660 Rosaries.",
+          parsingInfo: { type: "flag", internalId: "PurchasedBaySimpleKey" },
+          mapLink: mapGenie(1116223),
         },
       ],
     },
@@ -105,6 +113,30 @@ export const keys: TrackableCategory = {
           completionDetails: "Deep Docks",
           parsingInfo: { type: "flag", internalId: "BallowGivenKey" },
           mapLink: "https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=479279",
+        },
+        {
+          name: "Researcher's Key",
+          whichAct: 2,
+          completionDetails:
+            "Turn the three valves on Gamorga. Take the key from the summit laboratory to enter the lower laboratory.",
+          parsingInfo: { type: "sceneDataBool", internalId: ["Bay_Island_Lab", "Collectable Item Pickup"] },
+          mapLink: mapGenie(1116890),
+        },
+        {
+          name: "Brig Key",
+          whichAct: 2,
+          completionDetails:
+            "After the final battle at Hatchery Rock, return to eastern Sharpshoal Reef. Use the key in Scourer's Fort to open Boatbug's cell, then speak to her to send her home.",
+          parsingInfo: { type: "flag", internalId: "collectedFortCellKey" },
+          mapLink: mapGenie(1117072),
+        },
+        {
+          name: "Bedchamber Key",
+          whichAct: 2,
+          completionDetails:
+            "Bring 36 different Reelbugs to Scratch to unlock the bedchamber upstairs in Saltbreak Manor.",
+          parsingInfo: { type: "flag", internalId: "BayMansionAttendantGaveKey" },
+          mapLink: mapGenie(1117088),
         },
       ],
     },

@@ -30,6 +30,7 @@ function fixture(level: number, permadeathMode: number | string) {
         player[info.internalId] = level;
         break;
       case "flagAnyOf":
+      case "flagAllOf":
         for (const name of info.internalId) player[name] = level;
         break;
       case "flagMin":
@@ -56,6 +57,11 @@ function fixture(level: number, permadeathMode: number | string) {
       case "mementoDeposit":
         add("MementosDeposited", info.internalId, "IsDeposited", level > 0);
         break;
+      case "reelbug":
+        add("ReelbugsDeposited", info.internalId, "IsDeposited", level >= 2);
+        add("Collectables", info.internalId, "Amount", level === 1 ? 1 : 0);
+        break;
+      case "journalKill":
       case "journal":
         (collections.EnemyJournalKillData ??= []).push({
           Name: info.internalId,
@@ -100,13 +106,14 @@ function fixture(level: number, permadeathMode: number | string) {
   };
 }
 
-it("matches the pre-cleanup completion results for every dictionary and parser", () => {
+it("matches the completion baseline for every dictionary and parser", () => {
   const fingerprints: Record<string, string> = {};
   for (const mode of [0, 1, 2, "On", "Dead"])
     for (const level of [-1, 0, 1, 2, 3]) {
       const validation = validateSaveText(JSON.stringify(fixture(level, mode)));
       if (validation.kind !== "silksong") throw new Error(validation.errorMessage);
       const result = computeDictMapWithSaveData(NORMALISED_DICT_MAP, validation.parsedJson, false);
+      if (level === 3) expect(result.totalCompletedPercent).toBe(107);
       const json = JSON.stringify(result, (key, value) => (key === "descriptionMarkup" ? undefined : value));
       fingerprints[`${mode}:${level}`] = createHash("sha256").update(json).digest("hex");
     }

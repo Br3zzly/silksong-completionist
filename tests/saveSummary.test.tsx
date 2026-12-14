@@ -66,7 +66,8 @@ it("keeps percentage, silk, currency and playtime on the same clock and lands on
   expect(container.querySelector(".summary-silk-winding")).toBeTruthy();
   expect(container.querySelector(".summary-spool")?.getAttribute("data-glowing")).toBe("false");
   expect(container.querySelector(".summary-percentage")?.textContent).toBe("70%");
-  expect(container.querySelector<HTMLElement>(".summary-spool")?.style.getPropertyValue("--silk-fill")).toBe("70%");
+  const silkFill = container.querySelector<HTMLElement>(".summary-spool")!.style.getPropertyValue("--silk-fill");
+  expect(parseFloat(silkFill)).toBeCloseTo((70 / 107) * 100);
   expect(countText(container, ".summary-currency")).toBe("87");
   expect(countText(container, ".summary-playtime")).toBe("0H 53M");
   advance(1850);
@@ -76,6 +77,17 @@ it("keeps percentage, silk, currency and playtime on the same clock and lands on
   expect(countText(container, ".summary-currency")).toBe("100");
   expect(countText(container, ".summary-playtime")).toBe("1H 1M");
   expect(frames.size).toBe(0);
+});
+
+it.each([100, 106, 107])("shows %i%% with the spool scaled to the full game", completion => {
+  const { container } = render(<SaveSummary data={data({}, completion)} loadId={1} />);
+  const bar = screen.getByRole("progressbar");
+  expect(bar.getAttribute("aria-valuemax")).toBe("107");
+  expect(bar.getAttribute("aria-valuenow")).toBe(String(completion));
+  expect(bar.getAttribute("aria-valuetext")).toBe(`${completion}%`);
+  expect(container.querySelector(".summary-percentage")?.textContent).toBe(`${completion}%`);
+  const fill = container.querySelector<HTMLElement>(".summary-spool")!.style.getPropertyValue("--silk-fill");
+  expect(parseFloat(fill)).toBeCloseTo((completion / 107) * 100);
 });
 
 it("does not glow on an empty spool", () => {

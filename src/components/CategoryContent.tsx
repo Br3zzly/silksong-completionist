@@ -25,9 +25,12 @@ function Description({
 function EntryImage({ item, journal }: { item: NormalizedItem; journal: boolean }) {
   const meta = item.saveMeta?.journalMeta;
   const completed = journal ? meta?.hasBeenCompleted : item.saveMeta?.unlocked;
+  const image = item.additionalMeta?.imageAsset;
   return (
     <div className="entry-image">
-      {item.additionalMeta?.imageAsset && <LazyImage src={item.additionalMeta.imageAsset} alt={item.name} />}
+      {image && (
+        <LazyImage src={image} alt={item.name} className={image.startsWith("reelbugs/") ? "reelbug-icon" : undefined} />
+      )}
       {completed && (
         <LazyImage src="journal/Completed_Entry_Border.png" alt="Completed Entry Ring" className="completion-ring" />
       )}
@@ -40,8 +43,8 @@ function EntryImage({ item, journal }: { item: NormalizedItem; journal: boolean 
   );
 }
 
-function CollectionStatus({ item, journal, bosses }: { item: NormalizedItem; journal: boolean; bosses: boolean }) {
-  if (journal || bosses) return <EntryImage item={item} journal={journal} />;
+function CollectionStatus({ item, journal }: { item: NormalizedItem; journal: boolean }) {
+  if (item.additionalMeta?.imageAsset) return <EntryImage item={item} journal={journal} />;
   const collected = item.saveMeta?.unlocked;
   return (
     <img
@@ -73,12 +76,13 @@ function ItemTable({
   const journal = categoryName === "Hunter's Journal",
     bosses = categoryName === "Bosses";
   const showCompletion = TAB_GROUPS.core.some(tab => tab.tabId === categoryName);
+  const hasPortraits = items.some(item => item.additionalMeta?.imageAsset);
   return (
     <div className="table-scroll" tabIndex={0} role="region" aria-label={`${categoryName} entries`}>
       <table>
         <thead>
           <tr>
-            <th scope="col">{journal || bosses ? "Entry" : "Collected"}</th>
+            <th scope="col">{hasPortraits ? "Entry" : "Collected"}</th>
             {showCompletion && <th scope="col">Completion</th>}
             <th scope="col">Name</th>
             {journal ? (
@@ -111,7 +115,7 @@ function ItemTable({
                 data-index={index}
                 title={journal ? related : undefined}
               >
-                <td className={journal || bosses ? blur : undefined}>
+                <td className={meta?.imageAsset ? blur : undefined}>
                   {onToggle ? (
                     <button
                       type="button"
@@ -121,10 +125,10 @@ function ItemTable({
                       title={collected ? "Click to unmark" : "Click to mark"}
                       onClick={() => onToggle(item.path)}
                     >
-                      <CollectionStatus item={item} journal={journal} bosses={bosses} />
+                      <CollectionStatus item={item} journal={journal} />
                     </button>
                   ) : (
-                    <CollectionStatus item={item} journal={journal} bosses={bosses} />
+                    <CollectionStatus item={item} journal={journal} />
                   )}
                 </td>
                 {showCompletion && (
@@ -132,7 +136,10 @@ function ItemTable({
                     {item.completionPercent ? `+${item.completionPercent}%` : ""}
                   </td>
                 )}
-                <td className={blur}>{item.name}</td>
+                <td className={blur}>
+                  {item.name}
+                  {journal && item.completionDetails && <div>{item.completionDetails}</div>}
+                </td>
                 {journal ? (
                   <>
                     {!browse && !onToggle && <td className={blur}>{item.saveMeta?.journalMeta?.killsAchieved ?? 0}</td>}

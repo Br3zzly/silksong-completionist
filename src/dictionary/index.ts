@@ -23,7 +23,9 @@ import { cachesAndSecrets } from "./categories/cachesAndSecrets";
 import { mappingSupplies } from "./categories/mappingSupplies";
 import { bellways } from "./categories/bellways";
 import { ventricaStations } from "./categories/ventricaStations";
+import { seaswimmer } from "./categories/seaswimmer";
 import { tasks } from "./categories/tasks";
+import { reelbugs } from "./categories/reelbugs";
 import { uniqueSpawns } from "./categories/uniqueSpawns";
 import { bosses } from "./categories/bosses";
 import { huntersJournal } from "./categories/huntersJournal";
@@ -51,12 +53,18 @@ export const ALL_TRACKED_CATEGORIES = [
   mappingSupplies,
   bellways,
   ventricaStations,
+  seaswimmer,
   tasks,
+  reelbugs,
   uniqueSpawns,
   bosses,
   huntersJournal,
 ] as TrackableCategory[];
 
 export const NORMALISED_DICT_MAP = normalizeDictionary(ALL_TRACKED_CATEGORIES);
+export const MAX_COMPLETION = Object.values(NORMALISED_DICT_MAP).reduce(
+  (sum, category) => sum + category.totalPercent,
+  0
+);
 
 export type { DictMapWithSaveData, NormalizedItem, NormalizedCategory, NormalizedSection, ItemPath } from "./types";

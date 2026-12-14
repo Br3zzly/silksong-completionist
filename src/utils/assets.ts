@@ -1,4 +1,4 @@
-const assetUrls = import.meta.glob<string>("/src/assets/{journal,quills}/*.{png,jpg,jpeg,gif,webp}", {
+const assetUrls = import.meta.glob<string>("/src/assets/{journal,quills,reelbugs}/*.{png,jpg,jpeg,gif,webp}", {
   eager: true,
   query: "?url&no-inline",
   import: "default",

@@ -41,9 +41,10 @@ export const TAB_GROUPS: Record<TabGroup, TabConfig[]> = {
     createTab("Mapping Supplies"),
     createTab("Bellways"),
     createTab("Ventrica Stations"),
+    createTab("Seaswimmer"),
     createTab("Tasks"),
   ],
-  bestiary: [createTab("Unique Spawns"), createTab("Bosses"), createTab("Hunter's Journal")],
+  bestiary: [createTab("Unique Spawns"), createTab("Bosses"), createTab("Hunter's Journal"), createTab("Reelbugs")],
 };
 
 export const GROUP_LABELS: Record<TabGroup, string> = {

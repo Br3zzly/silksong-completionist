@@ -1,3 +1,4 @@
+import { mapGenie } from "../mapLinks";
 import type { TrackableCategory } from "../types";
 
 export const silkeaters: TrackableCategory = {
@@ -78,6 +79,13 @@ export const silkeaters: TrackableCategory = {
             "The Cradle: At the end of a tunnel beneath a breakable floor. Look for a lever, then follow the tunnel down towards the steam and continue to the left.",
           parsingInfo: { type: "sceneDataBool", internalId: ["Tube_Hub", "Silk Grub Large Cocoon"] },
           mapLink: "https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=479935",
+        },
+        {
+          name: "Silkeater · Scourer's Fort",
+          whichAct: 2,
+          completionDetails: "Break the large cocoon among the smaller cocoons in Scourer's Fort.",
+          parsingInfo: { type: "sceneDataBool", internalId: ["Bay_Fort_04", "Silk Grub Large Cocoon"] },
+          mapLink: mapGenie(1116829),
         },
       ],
     },

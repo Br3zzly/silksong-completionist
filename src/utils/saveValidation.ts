@@ -22,6 +22,7 @@ export const COLLECTION_NAMES = [
   "MateriumCollected",
   "QuestCompletionData",
   "MementosDeposited",
+  "ReelbugsDeposited",
 ] as const;
 export type CollectionName = (typeof COLLECTION_NAMES)[number];
 export type SceneCollectionName = "persistentBools" | "persistentInts" | "geoRocks";

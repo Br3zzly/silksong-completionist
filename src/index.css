@@ -869,6 +869,16 @@ th {
   width: 48px;
   height: 48px;
 }
+/* Journal portraits scale from 108px to 48px tall, making their 86px frame 38px across. */
+.entry-image .reelbug-icon {
+  position: absolute;
+  inset: 5px;
+  width: 38px;
+  height: 38px;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: black;
+}
 .entry-image .completion-ring {
   position: absolute;
   top: 0;

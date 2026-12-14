@@ -1,3 +1,4 @@
+import { mapGenie } from "../mapLinks.ts";
 import type { TrackableCategory } from "../types";
 
 export const bosses: TrackableCategory = {
@@ -754,6 +755,59 @@ export const bosses: TrackableCategory = {
               },
             ],
           },
+        },
+      ],
+    },
+    {
+      name: "Sea of Sorrow",
+      items: [
+        {
+          name: "Plasmalax",
+          whichAct: 2,
+          completionDetails:
+            "Use the Researcher's Key to enter the lower laboratory on Gamorga. Read the journal at the bottom to open the way into the flooded cave.",
+          parsingInfo: { type: "journalKill", internalId: "Blueblood Whale" },
+          mapLink: mapGenie(1116898),
+          additionalMeta: { imageAsset: "journal/Plasmalax.png" },
+        },
+        {
+          name: "Abersham the Insatiable",
+          whichAct: 2,
+          completionDetails:
+            "Accept the hunt in Pharloom Bay. Meet Gurly at the Salty Shell, then follow Abersham to the top of the Pillars for the final fight.",
+          parsingInfo: { type: "flag", internalId: "defeatedBayGull" },
+          mapLink: mapGenie(1116909),
+          additionalMeta: { imageAsset: "journal/Abersham_the_Insatiable.png" },
+        },
+        {
+          name: "Dreadclaw",
+          whichAct: 2,
+          completionDetails:
+            "Take the Seaswimmer to the Drowned Depths. Dreadclaw guards the Lodestone in the wrecked captain's quarters.",
+          parsingInfo: { type: "flag", internalId: "defeatedKelpPirateCrew" },
+          mapLink: mapGenie(1116952),
+          additionalMeta: { imageAsset: "journal/Dreadclaw.png" },
+        },
+        {
+          name: "Captain Blueblood",
+          whichAct: 2,
+          completionDetails:
+            "Repel the raid on Pharloom Bay, then bring Meego the Lodestone. Follow the fleet to Hatchery Rock and defeat the captain there.",
+          parsingInfo: [
+            { type: "journalKill", internalId: "Pirate Boss" },
+            { type: "flag", internalId: "upgradedSeafarerCrest" },
+          ],
+          mapLink: mapGenie(1116990),
+          additionalMeta: { imageAsset: "journal/Captain_Blueblood.png" },
+        },
+        {
+          name: "Plasmidia",
+          whichAct: 2,
+          completionDetails:
+            "Bring Scratch 36 different Reelbugs to earn the Bedchamber Key. Collect the Lifeblood Lure and fish in the underground pool in the Drowned Depths.",
+          parsingInfo: { type: "flag", internalId: "defeatedBlueAngel" },
+          mapLink: mapGenie(1117085),
+          additionalMeta: { imageAsset: "journal/Plasmidia.png" },
         },
       ],
     },

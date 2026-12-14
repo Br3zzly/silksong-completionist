@@ -257,7 +257,9 @@ test("browse every category, preserve images, and reach the end of the journal",
     "Mapping Supplies",
     "Bellways",
     "Ventrica Stations",
+    "Seaswimmer",
     "Tasks",
+    "Reelbugs",
     "Unique Spawns",
     "Bosses",
     "Hunter's Journal",
@@ -271,9 +273,9 @@ test("browse every category, preserve images, and reach the end of the journal",
     const scroller = element.parentElement!;
     scroller.scrollTop = scroller.scrollHeight;
   });
-  await expect(table.locator('tr[data-index="236"]')).toBeAttached();
+  await expect(table.locator('tr[data-index="264"]')).toContainText("Plasmidia");
   const rows = table.locator("tbody tr[data-index]");
-  expect(await rows.count()).toBe(237);
+  expect(await rows.count()).toBe(265);
   await expect
     .poll(() =>
       table
@@ -288,6 +290,91 @@ test("browse every category, preserve images, and reach the end of the journal",
     )
     .toBe(true);
   expect(errors).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("Sea of Sorrow save data drives the missing list, map and journal", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const unlocked = (Name: string) => ({ Name, Data: { IsUnlocked: true } });
+  await page.getByLabel("Upload save file").setInputFiles(
+    saveFile(0, {
+      Tools: { savedData: ["Treasure Tracker", "Linecaster", "Salt Satchel", "Dustpilo"].map(unlocked) },
+      ToolEquips: { savedData: [unlocked("Seafarer")] },
+      upgradedSeafarerCrest: true,
+      UnlockedBaySubmersible: true,
+      DiscoveredLocation_Blue: true,
+      SubmersibleInstalledShells: true,
+      ReelbugsDeposited: { savedData: [{ Name: "Reelbug Sea Slug", Data: { IsDeposited: true } }] },
+      EnemyJournalKillData: { list: [{ Name: "Prawn", Record: { Kills: 3 } }] },
+    })
+  );
+  const tab = (name: string) => page.getByRole("button", { name: `Switch to ${name} tab` });
+  await expect(page.getByRole("progressbar")).toHaveAttribute("aria-valuemax", "107");
+  await expect(page.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "6");
+  await expect(tab("Reelbugs")).toContainText("1 / 60");
+  await expect(tab("Sea of Sorrow")).toHaveCount(0);
+  await expect(tab("Seaswimmer")).toContainText("5 / 11");
+  await tab("Seaswimmer").click();
+  const boss = page.getByText("Plasmalax", { exact: true });
+  const location = page.getByText("beneath the laboratory on Gamorga", { exact: true });
+  await expect(boss).toHaveCSS("filter", "blur(4px)");
+  await expect(location).toHaveCSS("filter", "blur(4px)");
+  await boss.focus();
+  await expect(boss).toHaveCSS("filter", "none");
+  await expect(location).toHaveCSS("filter", "blur(4px)");
+  await page.getByRole("button", { name: "spoilers blurred" }).click();
+  await expect(boss).toHaveCSS("filter", "none");
+  await expect(location).toHaveCSS("filter", "none");
+  await page.getByRole("button", { name: "spoilers shown" }).click();
+  await expect(location).toHaveCSS("filter", "blur(4px)");
+  await expect(page.getByText("Bright Shells", { exact: true })).toHaveCount(0);
+  await expect(page.getByText("Gamorga", { exact: true })).toHaveCount(0);
+  await expect(page.getByText("Drowned Depths", { exact: true })).toBeVisible();
+  await tab("Tools").click();
+  await expect(page.getByText("Saltpillo", { exact: true })).toHaveCount(0);
+  const pearl = page.getByRole("row").filter({ hasText: "Deep Pearl" });
+  await expect(pearl).toContainText("+1%");
+  await pearl.getByRole("button", { name: "Open map location" }).click();
+  const dialog = page.getByRole("dialog");
+  const deepPearl = "https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=1117086&embed=light";
+  await expect(dialog.locator("iframe")).toHaveAttribute("src", deepPearl);
+  await expect(dialog.getByRole("link")).toHaveAttribute("href", deepPearl);
+  await dialog.getByRole("button", { name: "Close modal" }).click();
+  await tab("Reelbugs").click();
+  await expect(page.getByRole("heading", { name: "Fishing Equipment" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^Linecaster Lure/ })).toHaveText("Linecaster Lure");
+  await expect(page.getByText("Linecaster Lure and Net", { exact: true })).toHaveCount(0);
+  await expect(page.getByText("Mosspuggle", { exact: true })).toBeVisible();
+  await expect(page.getByText("Slig", { exact: true })).toHaveCount(0);
+  await expect(page.getByText("Spindlefin", { exact: true })).toBeVisible();
+  const spindlefin = page.getByAltText("Spindlefin", { exact: true });
+  await expect(spindlefin).toHaveAttribute("loading", "lazy");
+  await expect(spindlefin).toHaveAttribute("decoding", "async");
+  await expect(spindlefin).toHaveAttribute("src", /Spindlefin-.*\.png$/);
+  await expect(spindlefin).toHaveCSS("border-radius", "50%");
+  const bounds = await spindlefin.boundingBox();
+  expect(bounds?.width).toBe(38);
+  expect(bounds?.height).toBe(38);
+  await spindlefin.scrollIntoViewIfNeeded();
+  await expect.poll(() => spindlefin.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  const catchRow = page.getByRole("row").filter({ has: spindlefin });
+  await expect(catchRow.getByAltText("Completed Entry Ring")).toHaveCount(0);
+  await expect(catchRow.locator(".entry-image").locator("..")).toHaveClass("spoiler");
+  await expect(
+    page.getByRole("row").filter({ hasText: "Bring Scratch 22" }).getByAltText("Not collected")
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Showing missing items" }).click();
+  const slig = page.getByRole("row").filter({ has: page.getByAltText("Slig", { exact: true }) });
+  await expect(slig.getByAltText("Completed Entry Ring")).toBeVisible();
+  await page.getByRole("button", { name: "Showing all items" }).click();
+  await tab("Hunter's Journal").click();
+  const squib = page.getByRole("row").filter({ hasText: "Watch the water around Pharloom Bay" });
+  await expect(squib).toContainText("3 / 12");
+  await squib.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() => squib.getByAltText("Squib").evaluate((img: HTMLImageElement) => img.naturalWidth))
+    .toBeGreaterThan(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
@@ -452,11 +539,11 @@ test("silk fill and percentage count up together and finish on the saved values"
     percentage: element.querySelector(".summary-percentage")!.textContent,
     fill: (element.querySelector(".summary-spool") as HTMLElement).style.getPropertyValue("--silk-fill"),
   }));
-  expect(sync.fill).toBe(sync.percentage);
+  expect(parseFloat(sync.fill)).toBeCloseTo((parseFloat(sync.percentage!) / 107) * 100);
   await expect(rosaries).toHaveText("400");
   await expect(summary.locator(".summary-percentage")).toHaveText("0.25%");
   await expect(summary.locator(".summary-playtime dd > [aria-hidden]")).toHaveText("1H 1M");
-  await expect(summary.locator(".summary-spool")).toHaveCSS("--silk-fill", "0.25%");
+  await expect(summary.locator(".summary-spool")).toHaveCSS("--silk-fill", `${(0.25 / 107) * 100}%`);
   await expect(summary.locator(".summary-spool")).toHaveAttribute("data-glowing", "true");
   await expect(summary.locator(".summary-silk-winding")).toHaveCount(0);
   const samples = await page.evaluate(() => (window as typeof window & { spoolSamples: number[][] }).spoolSamples);

@@ -1,3 +1,4 @@
+import { mapGenie } from "../mapLinks";
 import type { TrackableCategory } from "../types";
 
 export const relics: TrackableCategory = {
@@ -38,6 +39,13 @@ export const relics: TrackableCategory = {
           completionDetails: "Wisp Thicket (Top): Platforming challenge.",
           parsingInfo: { type: "relic", internalId: "Bone Record Wisp Top" },
           mapLink: "https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=479150",
+        },
+        {
+          name: "Bone Scroll · Scourer's Fort",
+          whichAct: 2,
+          completionDetails: "In the lower hall, climb to the upper right platform past the Scourer Cannoneer.",
+          parsingInfo: { type: "relic", internalId: "Bone Record Bay Fort" },
+          mapLink: mapGenie(1116858),
         },
       ],
     },
@@ -104,6 +112,13 @@ export const relics: TrackableCategory = {
           completionDetails: 'Songclave: Sold by Jubilana for 210 Rosaries, after completing "The Lost Merchant" wish.',
           parsingInfo: { type: "relic", internalId: "Seal Chit City Merchant" },
           mapLink: "https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=479251",
+        },
+        {
+          name: "Choral Commandment · Saltbreak Manor",
+          whichAct: 2,
+          completionDetails: "Look behind the eastern wall of the manor basement, past the Saltspores.",
+          parsingInfo: { type: "relic", internalId: "Seal Chit Bay Mansion Basement" },
+          mapLink: mapGenie(1116877),
         },
       ],
     },
@@ -184,6 +199,22 @@ export const relics: TrackableCategory = {
           completionDetails: "Whispering Vaults: Part of the Vaultkeeper's Melody objective.",
           parsingInfo: { type: "relic", internalId: "Librarian Melody Cylinder" },
           mapLink: "https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=479717",
+        },
+        {
+          name: "Psalm Cylinder · Drowned Depths",
+          whichAct: 2,
+          completionDetails: "Cast the Linecaster near the southeastern bench in the Drowned Depths.",
+          parsingInfo: [
+            {
+              type: "relic",
+              internalId: "Psalm Cylinder Bay Kelp Caves",
+            },
+            {
+              type: "flag",
+              internalId: "collectedBayKelpPsalmCylinder",
+            },
+          ],
+          mapLink: mapGenie(1116956),
         },
       ],
     },

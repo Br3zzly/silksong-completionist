@@ -1,6 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 const https = require("https");
+const { createHash } = require("node:crypto");
 
 const metadata = require("./extractedMetadata.cjs");
 const { enemyMetadata, completionVariantsMetadata } = metadata;
@@ -10,12 +11,20 @@ const huntersJournal = journalModule.huntersJournal;
 
 const bossesModule = require("../src/dictionary/categories/bosses.ts");
 const bosses = bossesModule.bosses;
+const { reelbugs } = require("../src/dictionary/categories/reelbugs.ts");
 
 const OUTPUT_FILENAME = "huntersJournalEnriched.ts";
 const OUTPUT_PATH = path.join(__dirname, "../src/dictionary/categories", OUTPUT_FILENAME);
 const BOSSES_OUTPUT_FILENAME = "bossesEnriched.ts";
 const BOSSES_OUTPUT_PATH = path.join(__dirname, "../src/dictionary/categories", BOSSES_OUTPUT_FILENAME);
-const JOURNAL_ASSETS_DIR = path.join(__dirname, "../src/assets/journal");
+const ASSETS_DIR = path.join(__dirname, "../src/assets");
+
+// MediaWiki stores files under the first one and two hex digits of the filename's MD5.
+// The journal uses HJ_<name>.png. The Linecaster table uses <name>.png for Appearance.
+function wikiImageUrl(filename) {
+  const hash = createHash("md5").update(filename).digest("hex");
+  return `https://cdn.wikimg.net/en/hkwiki/images/${hash[0]}/${hash.slice(0, 2)}/${encodeURIComponent(filename)}`;
+}
 
 function downloadFile(url, filepath) {
   return new Promise((resolve, reject) => {
@@ -38,30 +47,28 @@ function downloadFile(url, filepath) {
   });
 }
 
-async function downloadJournalImages(huntersJournal, enemyMetadata) {
-  console.log("=== DOWNLOADING JOURNAL IMAGES ===\n");
-
-  if (!fs.existsSync(JOURNAL_ASSETS_DIR)) {
-    fs.mkdirSync(JOURNAL_ASSETS_DIR, { recursive: true });
-  }
+async function downloadImages(category, folder, getUrl) {
+  console.log(`=== DOWNLOADING ${category.name.toUpperCase()} IMAGES ===\n`);
+  const destination = path.join(ASSETS_DIR, folder);
+  fs.mkdirSync(destination, { recursive: true });
 
   let successCount = 0;
   let skippedCount = 0;
   let failCount = 0;
   const failedDownloads = [];
 
-  for (const section of huntersJournal.sections) {
+  for (const section of category.sections) {
     for (const item of section.items) {
-      const meta = enemyMetadata[item.name];
-      if (meta && meta.imageUrl) {
-        const filename = item.name.replace(/\s+/g, "_") + ".png";
-        const filepath = path.join(JOURNAL_ASSETS_DIR, filename);
+      const filename = item.name.replace(/\s+/g, "_") + ".png";
+      const url = getUrl(item, filename);
+      if (url) {
+        const filepath = path.join(destination, filename);
 
         try {
           if (fs.existsSync(filepath)) {
             skippedCount++;
           } else {
-            await downloadFile(meta.imageUrl, filepath);
+            await downloadFile(url, filepath);
             successCount++;
           }
         } catch (error) {
@@ -399,11 +406,18 @@ function runBossesTransformation(bosses, enemyMetadata, outputPath = BOSSES_OUTP
 async function run() {
   console.log("=== METADATA ENRICHMENT SCRIPT ===\n");
 
+  await downloadImages(
+    huntersJournal,
+    "journal",
+    (item, filename) => enemyMetadata[item.name]?.imageUrl ?? wikiImageUrl(`HJ_${filename}`)
+  );
+  await downloadImages(reelbugs, "reelbugs", (item, filename) =>
+    item.parsingInfo.type === "reelbug" ? wikiImageUrl(filename) : null
+  );
+  if (process.argv.includes("--images-only")) return;
+
   console.log("--- HUNTERS JOURNAL ---\n");
   const { completionVariantsAnalysis } = runAnalysis(huntersJournal, enemyMetadata, completionVariantsMetadata);
-
-  await downloadJournalImages(huntersJournal, enemyMetadata);
-
   runTransformation(huntersJournal, enemyMetadata, completionVariantsAnalysis);
 
   console.log("--- BOSSES ---\n");
