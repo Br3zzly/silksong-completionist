@@ -40,7 +40,21 @@ it("filters mode-exclusive items by the chosen game mode", () => {
   expect(count("classic")).not.toBe(count("steelSoul"));
 });
 
-it("restores manual DLC checks and counts only catches and stops in the tab totals", () => {
+it("preserves a previously checked Bright Shells when moving it to Mementos", () => {
+  localStorage.setItem(
+    storageKey,
+    JSON.stringify({ active: true, collected: ["Seaswimmer.Decoration.act_2.Bright Shells"] })
+  );
+  render(<App />);
+  const mementos = screen.getByRole("button", { name: "Switch to Mementos tab" });
+  within(mementos).getByText("1 / 10");
+  within(screen.getByRole("button", { name: "Switch to Seaswimmer tab" })).getByText("0 / 11");
+  fireEvent.click(mementos);
+  fireEvent.click(screen.getByRole("button", { name: "Unmark Bright Shells as collected" }));
+  expect(JSON.parse(localStorage.getItem(storageKey)!).collected).toEqual([]);
+});
+
+it("restores manual DLC checks in the correct categories", () => {
   const tab = (name: string) => screen.getByRole("button", { name: `Switch to ${name} tab` });
   const mark = (name: string) => fireEvent.click(screen.getByRole("button", { name: `Mark ${name} as collected` }));
   render(<App />);
@@ -51,15 +65,17 @@ it("restores manual DLC checks and counts only catches and stops in the tab tota
   mark("Lava Lure");
   fireEvent.click(tab("Seaswimmer"));
   mark("The Pillars");
+  fireEvent.click(tab("Mementos"));
   mark("Bright Shells");
 
   cleanup();
   render(<App />);
   within(tab("Reelbugs")).getByText("2 / 60");
   within(tab("Seaswimmer")).getByText("1 / 11");
+  within(tab("Mementos")).getByText("1 / 10");
   fireEvent.click(tab("Reelbugs"));
   screen.getByRole("button", { name: "Unmark Lava Lure as collected", pressed: true });
-  fireEvent.click(tab("Seaswimmer"));
+  fireEvent.click(tab("Mementos"));
   screen.getByRole("button", { name: "Unmark Bright Shells as collected", pressed: true });
 });
 

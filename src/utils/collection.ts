@@ -44,11 +44,11 @@ export function categoryProgress(category: NormalizedCategory, usePercent: boole
       `${journal.completed} / ${category.totalCount}` +
       (journal.encountered !== journal.completed ? ` (+${journal.encountered - journal.completed} Encountered)` : "")
     );
-  // Keep the menu counters in species and stops, even when optional gear or decor is checked.
-  const extra = category.sections["Fishing Equipment"] ?? category.sections.Decoration;
-  if (extra) {
-    const total = category.totalCount - extra.totalCount;
-    const collected = [extra.act_0, extra.act_1, extra.act_2, extra.act_3]
+  // The Reelbugs counter tracks species separately from fishing equipment.
+  const gear = category.sections["Fishing Equipment"];
+  if (gear) {
+    const total = category.totalCount - gear.totalCount;
+    const collected = [gear.act_0, gear.act_1, gear.act_2, gear.act_3]
       .flatMap(act => Object.values(act))
       .filter(item => item.saveMeta?.unlocked).length;
     return browse ? String(total) : `${(category.saveMeta?.completedCount ?? 0) - collected} / ${total}`;
