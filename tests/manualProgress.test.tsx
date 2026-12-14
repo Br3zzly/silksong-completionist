@@ -40,6 +40,29 @@ it("filters mode-exclusive items by the chosen game mode", () => {
   expect(count("classic")).not.toBe(count("steelSoul"));
 });
 
+it("restores manual DLC checks and counts only catches and stops in the tab totals", () => {
+  const tab = (name: string) => screen.getByRole("button", { name: `Switch to ${name} tab` });
+  const mark = (name: string) => fireEvent.click(screen.getByRole("button", { name: `Mark ${name} as collected` }));
+  render(<App />);
+  fireEvent.click(screen.getByRole("button", { name: "Track manually" }));
+  fireEvent.click(tab("Reelbugs"));
+  mark("Slig");
+  mark("Salornia");
+  mark("Lava Lure");
+  fireEvent.click(tab("Seaswimmer"));
+  mark("The Pillars");
+  mark("Bright Shells");
+
+  cleanup();
+  render(<App />);
+  within(tab("Reelbugs")).getByText("2 / 60");
+  within(tab("Seaswimmer")).getByText("1 / 11");
+  fireEvent.click(tab("Reelbugs"));
+  screen.getByRole("button", { name: "Unmark Lava Lure as collected", pressed: true });
+  fireEvent.click(tab("Seaswimmer"));
+  screen.getByRole("button", { name: "Unmark Bright Shells as collected", pressed: true });
+});
+
 it("persists ticked items and the manual session across visits", () => {
   render(<App />);
   fireEvent.click(screen.getByRole("button", { name: "Track manually" }));

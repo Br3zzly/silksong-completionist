@@ -2,14 +2,21 @@ import type { ReactNode } from "react";
 
 export type FlagParsingInfo = { type: "flag"; internalId: string };
 export type FlagAnyOfParsingInfo = { type: "flagAnyOf"; internalId: string[] };
+export type FlagAllOfParsingInfo = { type: "flagAllOf"; internalId: [string, string, ...string[]] };
 export type FlagMinParsingInfo = { type: "flagMin"; internalId: [string, number] }; // [flag name, required min. value]
 export type FlagReturnParsingInfo = { type: "flagReturn"; internalId: string };
 export type ToolParsingInfo = { type: "tool"; internalId: string[] };
 export type JournalParsingInfo = { type: "journal"; internalId: string };
+export type JournalKillParsingInfo = { type: "journalKill"; internalId: string };
+export type ReelbugParsingInfo = { type: "reelbug"; internalId: string };
 export type CrestParsingInfo = { type: "crest"; internalId: string };
 export type CollectableParsingInfo = { type: "collectable"; internalId: string };
 export type RelicParsingInfo = { type: "relic"; internalId: string };
-export type MateriumParsingInfo = { type: "materium"; internalId: string };
+export type MateriumParsingInfo = {
+  type: "materium";
+  internalId: string;
+  unlockedBy?: FlagParsingInfo | ToolParsingInfo | QuestParsingInfo;
+};
 export type QuillParsingInfo = { type: "quill"; internalId: string };
 export type QuestParsingInfo = { type: "quest"; internalId: string };
 export type SceneDataBoolParsingInfo = { type: "sceneDataBool"; internalId: [string, string] };
@@ -22,10 +29,13 @@ export type MementoDepositParsingInfo = { type: "mementoDeposit"; internalId: st
 export type ParsingInfo =
   | FlagParsingInfo
   | FlagAnyOfParsingInfo
+  | FlagAllOfParsingInfo
   | FlagMinParsingInfo
   | FlagReturnParsingInfo
   | ToolParsingInfo
   | JournalParsingInfo
+  | JournalKillParsingInfo
+  | ReelbugParsingInfo
   | CrestParsingInfo
   | CollectableParsingInfo
   | RelicParsingInfo
@@ -91,7 +101,9 @@ export type CategoryId =
   | "Memory Lockets"
   | "Mossberries"
   | "Pale Oil"
+  | "Reelbugs"
   | "Relics"
+  | "Seaswimmer"
   | "Silkeaters"
   | "Spool Fragments"
   | "Stats"

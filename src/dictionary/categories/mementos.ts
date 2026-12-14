@@ -1,3 +1,4 @@
+import { mapGenie } from "../mapLinks";
 import type { TrackableCategory } from "../types";
 
 export const mementos: TrackableCategory = {
@@ -33,7 +34,7 @@ export const mementos: TrackableCategory = {
           name: "Hunter's Memento",
           whichAct: 3,
           completionDetails:
-            "Greymoor (Halfway Home): Complete the Hunter's Journal. The journal entries for Shakra, Garmond & Zaza, Palestag, Lost Garmond, Lost Lace, and Summoned Saviour are not required.",
+            "Visit Nuu at Halfway Home after completing the required journal entries, including the Undersea creatures. Flintbeetle, Shakra, Garmond & Zaza, Palestag, Lost Garmond and Lost Lace are optional. Summoned Saviour is required only in Steel Soul.",
           parsingInfo: { type: "mementoDeposit", internalId: "Hunter Memento" },
           mapLink: "https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=479635",
         },
@@ -73,6 +74,14 @@ export const mementos: TrackableCategory = {
             { type: "mementoDeposit", internalId: "Clover Heart" },
           ],
           mapLink: "https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=479631",
+        },
+        {
+          name: "Reeler's Memento",
+          whichAct: 3,
+          completionDetails:
+            "Turn in all 60 Reelbug species to Saltservant Scratch in Saltbreak Manor and display the memento in your Bellhome.",
+          parsingInfo: { type: "mementoDeposit", internalId: "Reelbug Memento" },
+          mapLink: mapGenie(1117016),
         },
       ],
     },

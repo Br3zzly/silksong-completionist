@@ -1,3 +1,4 @@
+import { mapGenie } from "../mapLinks";
 import type { TrackableCategory } from "../types";
 
 export const crests: TrackableCategory = {
@@ -93,6 +94,23 @@ export const crests: TrackableCategory = {
             "Moss Grotto (Ruined Chapel): In a tunnel above the first lore tablet, requires Silk Soar.",
           parsingInfo: { type: "crest", internalId: "Spell" },
           mapLink: "https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=479384",
+        },
+        {
+          name: "Seafarer Crest",
+          whichAct: 2,
+          completionPercent: 1,
+          completionDetails:
+            "Follow the clues on Sharpshoal Reef, then bind the stolen shell at the top of Scourer's Fort.",
+          parsingInfo: { type: "crest", internalId: "Seafarer" },
+          mapLink: mapGenie(1116847),
+        },
+        {
+          name: "Evolved Seafarer Crest",
+          whichAct: 2,
+          completionPercent: 1,
+          completionDetails: "Defeat Captain Blueblood at Hatchery Rock and bind him to evolve the crest.",
+          parsingInfo: { type: "flag", internalId: "upgradedSeafarerCrest" },
+          mapLink: mapGenie(1116990),
         },
       ],
     },

@@ -1,5 +1,5 @@
 import { useId, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import type { DictMapWithSaveData } from "@/dictionary";
+import { MAX_COMPLETION, type DictMapWithSaveData } from "@/dictionary";
 import { statValue } from "@/utils/collection";
 import { formatPercent } from "@/utils/general";
 import brokenSpool from "@/assets/ui/status/spool-broken.webp";
@@ -12,6 +12,7 @@ import silkWinding from "@/assets/ui/status/silk-winding.webp";
 
 const REPAIR_DURATION = 250;
 const COUNT_DURATION = 1600;
+const spoolFill = (completion: number) => Math.min(100, Math.max(0, (completion / MAX_COMPLETION) * 100));
 
 // One clock drives the silk and every number. Edits update immediately; a new
 // file replays the reveal. Cleanup prevents an old file's animation surviving.
@@ -81,8 +82,8 @@ export function SaveSummary({ data, loadId }: { data: DictMapWithSaveData | null
   const stats = data?.allItems.Stats.sections.default.act_0;
   const completion = data?.totalCompletedPercent ?? 0;
   const displayedCompletion = Math.round(completion * progress * 100) / 100;
-  const fill = Math.min(100, Math.max(0, displayedCompletion));
-  const targetFill = Math.min(100, Math.max(0, Math.round(completion * 100) / 100));
+  const fill = spoolFill(displayedCompletion);
+  const targetFill = spoolFill(completion);
   // Each winding stays on its own fixed pivot. Only the reveal edge advances;
   // neither the rod nor the settled silk texture moves with the counter.
   const silkPosition = (fill / 100) * 242;
@@ -99,8 +100,8 @@ export function SaveSummary({ data, loadId }: { data: DictMapWithSaveData | null
         role="progressbar"
         aria-label="Total completion"
         aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={data ? Math.min(100, Math.max(0, completion)) : undefined}
+        aria-valuemax={MAX_COMPLETION}
+        aria-valuenow={data ? completion : undefined}
         aria-valuetext={data ? formatPercent(completion) : "No save loaded"}
       >
         <div

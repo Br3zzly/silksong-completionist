@@ -4,7 +4,7 @@ import { computeDictMapWithSaveData } from "@/utils/data";
 import { getAssetUrl } from "@/utils/assets";
 
 it("preserves category counts, unique visible rows, and all item images outside the deferred WIP category", () => {
-  expect(ALL_TRACKED_CATEGORIES).toHaveLength(26);
+  expect(ALL_TRACKED_CATEGORIES).toHaveLength(28);
   for (const category of ALL_TRACKED_CATEGORIES) {
     if (category.name === "Caches & Secrets") continue;
     const normalized = NORMALISED_DICT_MAP[category.name];
@@ -22,9 +22,9 @@ it("preserves category counts, unique visible rows, and all item images outside 
     expect(getAssetUrl("quills/" + name + ".png")).not.toBe("");
 });
 
-it.each([0, 1])("keeps completion weights at 100%% for game mode %i", permadeathMode => {
+it.each([0, 1])("keeps completion weights at 107%% for game mode %i", permadeathMode => {
   const result = computeDictMapWithSaveData(NORMALISED_DICT_MAP, { playerData: { silk: 0, permadeathMode } }, false);
-  expect(Object.values(result.allItems).reduce((sum, category) => sum + category.totalPercent, 0)).toBeCloseTo(100);
+  expect(Object.values(result.allItems).reduce((sum, category) => sum + category.totalPercent, 0)).toBeCloseTo(107);
   expect(result.totalCompletedPercent).toBe(0);
 });
 

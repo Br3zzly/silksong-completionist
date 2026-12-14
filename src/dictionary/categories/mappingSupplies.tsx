@@ -1,3 +1,4 @@
+import { mapGenie } from "../mapLinks";
 import type { TrackableCategory, NormalizedSection, NormalizedItem } from "../types";
 import { QuillsDescription } from "@/components/descriptions";
 
@@ -298,6 +299,49 @@ export const mappingSupplies: TrackableCategory = {
           completionDetails: "Found right on top of the southern bench.",
           parsingInfo: { type: "flag", internalId: "HasAbyssMap" },
           mapLink: "https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=479282",
+        },
+        {
+          name: "Pharloom Bay",
+          whichAct: 2,
+          completionDetails: "Buy the map from Squill in Pharloom Bay for 80 Rosaries.",
+          parsingInfo: { type: "flag", internalId: "HasBayTownMap" },
+          mapLink: mapGenie(1116217),
+        },
+        {
+          name: "Island Maps",
+          whichAct: 2,
+          completionDetails: "Buy the Undersea island maps from Squill in Pharloom Bay for 120 Rosaries.",
+          parsingInfo: { type: "flag", internalId: "HasBaySeaMap" },
+          mapLink: mapGenie(1116219),
+        },
+        {
+          name: "Gamorga",
+          whichAct: 2,
+          completionDetails:
+            "Open the laboratory at the summit by turning all three valves. Look inside near the Researcher's Key.",
+          parsingInfo: { type: "flag", internalId: "HasBlueIslandMap" },
+          mapLink: mapGenie(1116889),
+        },
+        {
+          name: "Scourer's Fort",
+          whichAct: 2,
+          completionDetails: "Search the storeroom in Scourer's Fort.",
+          parsingInfo: { type: "flag", internalId: "HasBayFortMap" },
+          mapLink: mapGenie(1116827),
+        },
+        {
+          name: "Drowned Depths",
+          whichAct: 2,
+          completionDetails: "Look for the map in the kelp caves of the Drowned Depths.",
+          parsingInfo: { type: "flag", internalId: "HasBayKelpForestMap" },
+          mapLink: mapGenie(1116926),
+        },
+        {
+          name: "Dauntilus",
+          whichAct: 2,
+          completionDetails: "Missable. Pick this up near the ship's entrance before destroying the engines.",
+          parsingInfo: { type: "flag", internalId: "HasBayGalleonMap" },
+          mapLink: mapGenie(1116994),
         },
       ],
     },

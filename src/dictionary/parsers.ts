@@ -27,7 +27,7 @@ export function createSaveParser(saveData: SilksongSave) {
   const player = saveData.playerData;
   const collections = new Map<CollectionName, Map<string, SavedEntry>>();
   for (const name of COLLECTION_NAMES) {
-    if (name === "MementosDeposited") continue; // Indexed separately using any-match semantics.
+    if (name === "MementosDeposited" || name === "ReelbugsDeposited") continue;
     collections.set(
       name,
       indexFirst(player[name]?.savedData ?? [], entry => entry.Name)
@@ -36,9 +36,10 @@ export function createSaveParser(saveData: SilksongSave) {
   const journal = indexFirst(player.EnemyJournalKillData?.list ?? [], entry => entry.Name);
   const visited = new Set(player.scenesVisited ?? []);
   // Deposits historically use some(), so any deposited duplicate counts.
-  const deposits = new Set(
-    (player.MementosDeposited?.savedData ?? []).filter(entry => entry.Data?.IsDeposited).map(entry => entry.Name)
-  );
+  const deposits = (entries?: SavedEntry[] | null) =>
+    new Set((entries ?? []).filter(entry => entry.Data?.IsDeposited).map(entry => entry.Name));
+  const mementos = deposits(player.MementosDeposited?.savedData);
+  const reelbugs = deposits(player.ReelbugsDeposited?.savedData);
   const scenes = new Map<string, Map<string, SceneEntry>>();
   for (const name of ["persistentBools", "persistentInts", "geoRocks"] as const) {
     scenes.set(
@@ -47,6 +48,10 @@ export function createSaveParser(saveData: SilksongSave) {
     );
   }
   const data = (collection: CollectionName, name: string) => collections.get(collection)?.get(name)?.Data;
+  const hasCollectable = (name: string) => {
+    const amount = data("Collectables", name)?.Amount;
+    return typeof amount === "number" && amount > 0;
+  };
   const sceneValue = (collection: string, pair: [string, string] | [string, string, number]) =>
     scenes.get(collection)?.get(sceneKey(pair[0], pair[1]))?.Value;
 
@@ -63,6 +68,8 @@ export function createSaveParser(saveData: SilksongSave) {
         return { unlocked: !!player[info.internalId] };
       case "flagAnyOf":
         return { unlocked: info.internalId.some(name => !!player[name]) };
+      case "flagAllOf":
+        return { unlocked: info.internalId.every(name => !!player[name]) };
       case "flagMin": {
         const value = player[info.internalId[0]] ?? 0;
         return { unlocked: typeof value === "number" && value >= info.internalId[1] };
@@ -75,17 +82,28 @@ export function createSaveParser(saveData: SilksongSave) {
         const entry = journal.get(info.internalId);
         return { unlocked: !!entry && entry.Record.Kills >= 0, returnValue: entry?.Record.Kills ?? 0 };
       }
+      case "journalKill":
+        return { unlocked: (journal.get(info.internalId)?.Record.Kills ?? 0) > 0 };
       case "crest":
         return { unlocked: !!data("ToolEquips", info.internalId)?.IsUnlocked };
-      case "collectable": {
-        const amount = data("Collectables", info.internalId)?.Amount;
-        return { unlocked: typeof amount === "number" && amount > 0 };
-      }
+      case "collectable":
+        return { unlocked: hasCollectable(info.internalId) };
+      case "reelbug":
+        // Turning a catch in to Scratch removes it from the net.
+        return { unlocked: reelbugs.has(info.internalId) || hasCollectable(info.internalId) };
       case "relic":
         return { unlocked: !!data("Relics", info.internalId)?.IsCollected };
       case "materium": {
+        if (!player.ConstructedMaterium) return { unlocked: false };
         const entry = data("MateriumCollected", info.internalId);
-        return { unlocked: !!player.ConstructedMaterium && !!(entry?.IsCollected || entry?.HasSeenInRelicBoard) };
+        // Some materials are unlocked by a quest or tool before the board has been opened.
+        return {
+          unlocked: !!(
+            entry?.IsCollected ||
+            entry?.HasSeenInRelicBoard ||
+            (info.unlockedBy && parse(info.unlockedBy).unlocked)
+          ),
+        };
       }
       case "quill":
         return { unlocked: !!player[info.internalId], returnValue: player[info.internalId] ? player.QuillState : 0 };
@@ -105,7 +123,7 @@ export function createSaveParser(saveData: SilksongSave) {
       case "sceneVisited":
         return { unlocked: visited.has(info.internalId) };
       case "mementoDeposit":
-        return { unlocked: deposits.has(info.internalId) };
+        return { unlocked: mementos.has(info.internalId) };
     }
   }
   return parse;

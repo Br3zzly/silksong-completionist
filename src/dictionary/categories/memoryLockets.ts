@@ -1,3 +1,4 @@
+import { mapGenie } from "../mapLinks";
 import type { TrackableCategory } from "../types";
 
 export const memoryLockets: TrackableCategory = {
@@ -155,6 +156,27 @@ export const memoryLockets: TrackableCategory = {
           completionDetails: "Sands of Karak: Held by a corpse at the top of the area.",
           parsingInfo: { type: "sceneDataBool", internalId: ["Coral_23", "Collectable Item Pickup"] },
           mapLink: "https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=479204",
+        },
+        {
+          name: "Memory Locket · Pharloom Bay",
+          whichAct: 2,
+          completionDetails: "Buy it from Squill for 320 Rosaries.",
+          parsingInfo: { type: "flag", internalId: "PurchasedBayMemoryLocket" },
+          mapLink: mapGenie(1116222),
+        },
+        {
+          name: "Memory Locket · Scourer's Fort",
+          whichAct: 2,
+          completionDetails: "Search the lower right of the fort in the room with the wheel.",
+          parsingInfo: { type: "sceneDataBool", internalId: ["Bay_Fort_Sub", "BayFortMemoryLocket"] },
+          mapLink: mapGenie(1116835),
+        },
+        {
+          name: "Memory Locket · Saltbreak Manor",
+          whichAct: 2,
+          completionDetails: "Bring 12 different Reelbugs to Scratch to complete Reeler's Rite.",
+          parsingInfo: { type: "quest", internalId: "Bay Linecaster" },
+          mapLink: mapGenie(1116959),
         },
       ],
     },

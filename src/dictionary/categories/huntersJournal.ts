@@ -1,4 +1,44 @@
-import type { TrackableCategory } from "../types";
+import { mapGenie } from "../mapLinks.ts";
+import type { CategoryItem, TrackableCategory } from "../types";
+
+function seaOfSorrowEntry(
+  name: string,
+  internalId: string,
+  killsRequired: number,
+  completionDetails: string,
+  mapLink: string,
+  completesEntries?: string[]
+): CategoryItem {
+  return {
+    name,
+    whichAct: 2,
+    completionDetails,
+    parsingInfo: { type: "journal", internalId },
+    mapLink,
+    additionalMeta: {
+      killsRequired,
+      imageAsset: `journal/${name.replaceAll(" ", "_")}.png`,
+      completesEntries,
+    },
+  };
+}
+
+// Defeating Blueblood raises each crew member's saved kill count to its journal requirement.
+const blueblood = "Captain Blueblood";
+const crew = [
+  seaOfSorrowEntry("Scourer Hookswain", "Pirate Hookshot", 32, "Scourer's Fort and the Dauntilus.", mapGenie(1116820)),
+  seaOfSorrowEntry("Scourer Rigfly", "Pirate Hookfly", 15, "Sharpshoal Reef and Scourer's Fort.", mapGenie(1116821)),
+  seaOfSorrowEntry("Scourer Cannoneer", "Pirate Fly", 32, "Sharpshoal Reef and Scourer's Fort.", mapGenie(1116826)),
+  seaOfSorrowEntry("Scourer Breacher", "Pirate Cannonball", 12, "Scourer's Fort and the Dauntilus.", mapGenie(1116988)),
+  seaOfSorrowEntry("Scourer Pinchclaw", "Pirate Crab", 12, "Look near the brig in Scourer's Fort.", mapGenie(1116830)),
+  seaOfSorrowEntry(
+    "Scourer Bosun",
+    "Pirate Huge",
+    2,
+    "Guarding the Seafarer Crest in Scourer's Fort.",
+    mapGenie(1116849)
+  ),
+].map(item => ({ ...item, additionalMeta: { ...item.additionalMeta, completedByEntry: blueblood } }));
 
 export const huntersJournal: TrackableCategory = {
   name: "Hunter's Journal",
@@ -4238,6 +4278,95 @@ export const huntersJournal: TrackableCategory = {
             ],
           },
         },
+      ],
+    },
+    {
+      name: "Sea of Sorrow",
+      items: [
+        seaOfSorrowEntry(
+          "Squib",
+          "Prawn",
+          12,
+          "Watch the water around Pharloom Bay and Twin Isles.",
+          mapGenie(1116254)
+        ),
+        seaOfSorrowEntry("Kuttler", "Squid", 10, "West of Pharloom Bay and around Twin Isles.", mapGenie(1116256)),
+        seaOfSorrowEntry(
+          "Saltspore",
+          "Saltspore",
+          30,
+          "Search the cliffs above Pharloom Bay or the Saltbreak Manor basement.",
+          mapGenie(1116253)
+        ),
+        seaOfSorrowEntry("Groll", "Gull Small", 25, "Nesting on the cliffs above Pharloom Bay.", mapGenie(1116233)),
+        seaOfSorrowEntry("Heavy Groll", "Gull Mid", 10, "Search the bay cliffs and Twin Isles.", mapGenie(1116259)),
+        seaOfSorrowEntry(
+          "Abersham the Insatiable",
+          "Gull Boss",
+          1,
+          "Follow the hunt from the Salty Shell to the Pillars.",
+          mapGenie(1116910)
+        ),
+        seaOfSorrowEntry(
+          "Gust Clam",
+          "Clam Air",
+          8,
+          "From the Clambite Cove boat bench, look for the air currents.",
+          mapGenie(1116231)
+        ),
+        seaOfSorrowEntry("Clambeast", "Clam Goomba", 8, "Roaming Clambite Cove.", mapGenie(1116789)),
+        seaOfSorrowEntry(
+          "Flinnskipper",
+          "Flying Reelbug",
+          40,
+          "Rescue Boatbug and join her minigame in Pharloom Bay.",
+          mapGenie(1117084)
+        ),
+        seaOfSorrowEntry("Hook Hermit", "Catcher", 12, "Sharpshoal Reef.", mapGenie(1116807)),
+        seaOfSorrowEntry("Harpoon Hermit", "Catcher Long", 10, "Sharpshoal Reef.", mapGenie(1116806)),
+        seaOfSorrowEntry("Winged Hermit", "Catcher Fly", 8, "Flying above Sharpshoal Reef.", mapGenie(1116809)),
+        ...crew,
+        seaOfSorrowEntry(
+          blueblood,
+          "Pirate Boss",
+          1,
+          "Pursue the captain to Hatchery Rock after the raid on Pharloom Bay.",
+          mapGenie(1117083),
+          crew.map(entry => entry.name)
+        ),
+        seaOfSorrowEntry("Greensquib", "Prawn Kelp", 10, "Hidden in kelp in the Drowned Depths.", mapGenie(1116914)),
+        seaOfSorrowEntry("Laola", "Jelly Tiny", 40, "Drifting through the Drowned Depths.", mapGenie(1116917)),
+        seaOfSorrowEntry(
+          "Laomuu",
+          "Jelly Giant",
+          4,
+          "Look for the larger jellyfish in the Drowned Depths.",
+          mapGenie(1116919)
+        ),
+        seaOfSorrowEntry(
+          "Dreadclaw",
+          "Pirate Boss Kelp",
+          1,
+          "Guarding the Lodestone in the Drowned Depths.",
+          mapGenie(1116952)
+        ),
+        seaOfSorrowEntry("Creeping Tokk", "Woodtock Small", 8, "Climbing the rocks on Gamorga.", mapGenie(1116880)),
+        seaOfSorrowEntry(
+          "Stalking Tokk",
+          "Woodtock Large",
+          6,
+          "Look for the larger climbers on Gamorga.",
+          mapGenie(1116881)
+        ),
+        seaOfSorrowEntry("Plasmified Kuttler", "Squid Blueblood", 8, "Along the coast of Gamorga.", mapGenie(1116883)),
+        seaOfSorrowEntry("Plasmalax", "Blueblood Whale", 1, "Below the laboratory on Gamorga.", mapGenie(1116899)),
+        seaOfSorrowEntry(
+          "Plasmidia",
+          "Blueblood Angel",
+          1,
+          "Fish with the Lifeblood Lure in the Drowned Depths.",
+          mapGenie(1121600)
+        ),
       ],
     },
   ],

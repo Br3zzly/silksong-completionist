@@ -1,3 +1,4 @@
+import { mapGenie } from "../mapLinks";
 import type { TrackableCategory } from "../types";
 
 export const tools: TrackableCategory = {
@@ -174,6 +175,23 @@ export const tools: TrackableCategory = {
           completionDetails: 'Weavenest Atla: Required as a part of "Silk and Soul" wish.',
           parsingInfo: { type: "tool", internalId: ["Silk Snare"] },
           mapLink: "https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=479071",
+        },
+        {
+          name: "Saltpillo",
+          whichAct: 2,
+          completionPercent: 1,
+          completionDetails: "Break through the wall into the storeroom in Scourer's Fort.",
+          parsingInfo: { type: "tool", internalId: ["Dustpilo"] },
+          mapLink: mapGenie(1116831),
+        },
+        {
+          name: "Linecaster",
+          whichAct: 2,
+          completionPercent: 1,
+          completionDetails:
+            "Speak to Saltservant Scratch inside Saltbreak Manor to start Reeler's Rite and receive the fishing gear.",
+          parsingInfo: { type: "tool", internalId: ["Linecaster"] },
+          mapLink: mapGenie(1116872),
         },
       ],
     },
@@ -355,6 +373,23 @@ export const tools: TrackableCategory = {
           parsingInfo: { type: "tool", internalId: ["Pinstress Tool"] },
           mapLink: "https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=479466",
         },
+        {
+          name: "Salt Satchel",
+          whichAct: 2,
+          completionPercent: 1,
+          completionDetails: "Return four Squib Jigs to the wishwall in Pharloom Bay.",
+          parsingInfo: { type: "tool", internalId: ["Salt Satchel"] },
+          mapLink: mapGenie(1116805),
+        },
+        {
+          name: "Deep Pearl",
+          whichAct: 2,
+          completionPercent: 1,
+          completionDetails:
+            "Bring 36 Reelbug species to Scratch, then retrieve the Lifeblood Lure from the bedchamber. Cast into the deepest pool of the Drowned Depths and defeat Plasmidia.",
+          parsingInfo: { type: "tool", internalId: ["Deep Pearl"] },
+          mapLink: mapGenie(1117086),
+        },
       ],
     },
     {
@@ -463,6 +498,14 @@ export const tools: TrackableCategory = {
           completionDetails: "Blasted Steps: Sold by Grindle for 350 Rosaries.",
           parsingInfo: { type: "tool", internalId: ["Thief Charm"] },
           mapLink: "https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=478525",
+        },
+        {
+          name: "Trextant",
+          whichAct: 2,
+          completionPercent: 1,
+          completionDetails: "Buy it from Squill in Pharloom Bay for 350 Rosaries.",
+          parsingInfo: { type: "tool", internalId: ["Treasure Tracker"] },
+          mapLink: mapGenie(1116220),
         },
       ],
     },

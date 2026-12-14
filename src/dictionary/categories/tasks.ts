@@ -1,3 +1,4 @@
+import { mapGenie } from "../mapLinks";
 import type { TrackableCategory } from "../types";
 
 export const tasks: TrackableCategory = {
@@ -160,6 +161,14 @@ export const tasks: TrackableCategory = {
           parsingInfo: { type: "journal", internalId: "Lost Lace" },
           mapLink: "https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=479431",
         },
+        {
+          name: "Strength of the Sea",
+          whichAct: 2,
+          completionDetails:
+            "Follow the trail from the chapel to Sharpshoal Reef. Solve the bell puzzle and recover the stolen shell in Scourer's Fort.",
+          parsingInfo: { type: "quest", internalId: "Bay Crest Pt3" },
+          mapLink: mapGenie(1116207),
+        },
       ],
     },
     {
@@ -283,6 +292,39 @@ export const tasks: TrackableCategory = {
           parsingInfo: { type: "quest", internalId: "Tormented Trobbio" },
           mapLink: "https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=479370",
         },
+        {
+          name: "The Forgotten Sea",
+          whichAct: 3,
+          completionDetails:
+            "Optional Act III introduction. Speak to Tipp and Pill in Bellhart, open the path east of Fleatopia and report back to the couriers. You can reach the bay earlier without this wish.",
+          parsingInfo: [
+            {
+              type: "quest",
+              internalId: "Courier Bay Access Pt2",
+            },
+            {
+              type: "flag",
+              internalId: "BelltownCouriersOpenedBay",
+            },
+          ],
+          mapLink: mapGenie(1116200),
+        },
+        {
+          name: "Bugs Adrift",
+          whichAct: 2,
+          completionDetails:
+            "Find Peep above the Salty Shell and ask Boatbug to take you to the reelers' raft. Rescue the stranded bugs.",
+          parsingInfo: { type: "quest", internalId: "Obtain Lightning Shield" },
+          mapLink: mapGenie(1116816),
+        },
+        {
+          name: "Sea of Sorrow",
+          whichAct: 2,
+          completionDetails:
+            "Repel the raid when you return to Pharloom Bay in the Seaswimmer. Speak to Meego atop Scourer's Fort, return the Lodestone from the Drowned Depths, then pursue the fleet to Hatchery Rock.",
+          parsingInfo: { type: "quest", internalId: "Bay Final Treasure Final" },
+          mapLink: mapGenie(1116906),
+        },
       ],
     },
     {
@@ -331,6 +373,28 @@ export const tasks: TrackableCategory = {
             'Wormways: Wish from Alchemist Zylotol (accessed in ACT 3, provided that "Alchemist\'s Assistant" wish is completed).',
           parsingInfo: { type: "quest", internalId: "Extractor Blue Worms" },
           mapLink: "https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=479278",
+        },
+        {
+          name: "Egg Gathering",
+          whichAct: 2,
+          completionDetails: "Collect six Groll Eggs on the cliffs above Pharloom Bay and bring them to the wishwall.",
+          parsingInfo: { type: "quest", internalId: "Bay Gull Eggs" },
+          mapLink: mapGenie(1116211),
+        },
+        {
+          name: "Retrieve Squib Jigs",
+          whichAct: 2,
+          completionDetails:
+            "Find one jig each in Pharloom Bay, the Twin Isles, Clambite Cove and Sharpshoal Reef. Turn them in at the bay wishwall.",
+          parsingInfo: { type: "quest", internalId: "Retrieve Fishing Hooks" },
+          mapLink: mapGenie(1116212),
+        },
+        {
+          name: "Reeler's Rite",
+          whichAct: 2,
+          completionDetails: "Bring Saltservant Scratch 12 different species of Reelbug at Saltbreak Manor.",
+          parsingInfo: { type: "quest", internalId: "Bay Linecaster" },
+          mapLink: mapGenie(1116871),
         },
       ],
     },
@@ -388,6 +452,13 @@ export const tasks: TrackableCategory = {
           completionDetails: "Songclave: On the Wishwall.",
           parsingInfo: { type: "quest", internalId: "Songclave Donation 2" },
           mapLink: "https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=479239",
+        },
+        {
+          name: "Mercy for the Scoured",
+          whichAct: 2,
+          completionDetails: "Donate 360 Rosaries at the Pharloom Bay wishwall.",
+          parsingInfo: { type: "quest", internalId: "Bay Donation 1" },
+          mapLink: mapGenie(1116210),
         },
       ],
     },
@@ -501,6 +572,14 @@ export const tasks: TrackableCategory = {
           parsingInfo: { type: "quest", internalId: "Ant Trapper" },
           mapLink: "https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=479446",
         },
+        {
+          name: "Abersham the Insatiable",
+          whichAct: 2,
+          completionDetails:
+            "Take the wish in Pharloom Bay. Protect the Salty Shell, follow Abersham to the Pillars and return with the Groll Plume.",
+          parsingInfo: { type: "quest", internalId: "Giant Gull Hunt" },
+          mapLink: mapGenie(1116905),
+        },
       ],
     },
     {
@@ -563,6 +642,14 @@ export const tasks: TrackableCategory = {
           completionDetails: "Bellhart: Wish from Couriers Tipp & Pill (accessible in ACT 3).",
           parsingInfo: { type: "quest", internalId: "Courier Delivery Fixer" },
           mapLink: "https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=478313",
+        },
+        {
+          name: "Pharloom Bay Supplies",
+          whichAct: 2,
+          completionDetails:
+            "Carry the couriers' supplies from Bellhart to Brack in Pharloom Bay without using fast travel.",
+          parsingInfo: { type: "quest", internalId: "Courier Delivery Bay" },
+          mapLink: mapGenie(478313),
         },
       ],
     },

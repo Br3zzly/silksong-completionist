@@ -1,4 +1,5 @@
 import type { TrackableCategory } from "../types";
+import { mapGenie } from "../mapLinks";
 
 export const materium: TrackableCategory = {
   name: "Materium",
@@ -319,6 +320,50 @@ export const materium: TrackableCategory = {
           completionDetails: "Verdania (Lost Verdania): Awarded after defeating the Clover Dancers.",
           parsingInfo: { type: "materium", internalId: "Clover Heart" },
           mapLink: "https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=479631",
+        },
+        {
+          name: "Groll Egg",
+          whichAct: 2,
+          completionDetails: "Complete Egg Gathering at the Pharloom Bay wishwall.",
+          parsingInfo: {
+            type: "materium",
+            internalId: "Bay Gull Egg",
+            unlockedBy: { type: "quest", internalId: "Bay Gull Eggs" },
+          },
+          mapLink: mapGenie(1116211),
+        },
+        {
+          name: "Groll Plume",
+          whichAct: 2,
+          completionDetails: "Return the plume to finish the hunt for Abersham the Insatiable.",
+          parsingInfo: {
+            type: "materium",
+            internalId: "Groll Plume",
+            unlockedBy: { type: "quest", internalId: "Giant Gull Hunt" },
+          },
+          mapLink: mapGenie(1116911),
+        },
+        {
+          name: "Salt",
+          whichAct: 2,
+          completionDetails: "Obtain the Saltpillo or Salt Satchel.",
+          parsingInfo: {
+            type: "materium",
+            internalId: "Salt",
+            unlockedBy: { type: "tool", internalId: ["Dustpilo", "Salt Satchel"] },
+          },
+          mapLink: mapGenie(1116831),
+        },
+        {
+          name: "Pearl",
+          whichAct: 2,
+          completionDetails: "Collect a pearl in the Undersea.",
+          parsingInfo: {
+            type: "materium",
+            internalId: "Rosary Pearl",
+            unlockedBy: { type: "flag", internalId: "HasSeenGeoBigSmooth" },
+          },
+          mapLink: mapGenie(1116945),
         },
       ],
     },

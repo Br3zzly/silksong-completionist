@@ -1,3 +1,4 @@
+import { mapGenie } from "../mapLinks";
 import type { TrackableCategory } from "../types";
 
 export const bellhome: TrackableCategory = {
@@ -13,7 +14,7 @@ export const bellhome: TrackableCategory = {
           name: "Desk",
           whichAct: 2,
           completionDetails:
-            "Bellhart: Sold by Frey for 380 Rosaries. Allows reviewing Relics and Psalm Cylinders without visiting Relic Seeker Scrounge or Vaultkeeper Cardinius. Combines with the Materium if both are owned.",
+            "Buy the Desk from Frey in Bellhart for 380 Rosaries. Review Relics, Psalm Cylinders and Reelbugs at home. The Desk combines with the Materium.",
           parsingInfo: { type: "flag", internalId: "BelltownFurnishingDesk" },
           mapLink: "https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=478203",
         },
@@ -79,6 +80,14 @@ export const bellhome: TrackableCategory = {
             "Abyss (Weavenest Absolom): Found in the upper east passage of the Weavenest. Construct, and install this device in your Bellhome to view empty spots in collection menus and completion percentage.",
           parsingInfo: { type: "flag", internalId: "ConstructedFarsight" },
           mapLink: "https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=479289",
+        },
+        {
+          name: "Scourer's Flag",
+          whichAct: 2,
+          completionDetails:
+            "Defeat Abersham, evolve the Seafarer Crest and catch a Flinnskipper in Boatbug's game. Speak to Brack, then hang the flag outside your Bellhome.",
+          parsingInfo: { type: "flag", internalId: "BelltownHouseFlagInstalled" },
+          mapLink: mapGenie(1117071),
         },
       ],
     },

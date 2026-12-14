@@ -44,6 +44,15 @@ export function categoryProgress(category: NormalizedCategory, usePercent: boole
       `${journal.completed} / ${category.totalCount}` +
       (journal.encountered !== journal.completed ? ` (+${journal.encountered - journal.completed} Encountered)` : "")
     );
+  // Keep the menu counters in species and stops, even when optional gear or decor is checked.
+  const extra = category.sections["Fishing Equipment"] ?? category.sections.Decoration;
+  if (extra) {
+    const total = category.totalCount - extra.totalCount;
+    const collected = [extra.act_0, extra.act_1, extra.act_2, extra.act_3]
+      .flatMap(act => Object.values(act))
+      .filter(item => item.saveMeta?.unlocked).length;
+    return browse ? String(total) : `${(category.saveMeta?.completedCount ?? 0) - collected} / ${total}`;
+  }
   const percent = usePercent && category.totalPercent > 0;
   const total = percent ? category.totalPercent : category.totalCount;
   const current = percent ? (category.saveMeta?.completedPercent ?? 0) : (category.saveMeta?.completedCount ?? 0);
