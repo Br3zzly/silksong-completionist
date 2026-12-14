@@ -32,14 +32,14 @@ export const seaswimmer: TrackableCategory = {
     return (
       <p>
         Defeat <span {...spoiler}>Plasmalax</span> <span {...spoiler}>beneath the laboratory on Gamorga</span> and lower
-        the Seaswimmer to travel freely across the Undersea.
+        the Seaswimmer to travel freely across the Undersea. Each stop counts as soon as you unlock its route, even
+        before your first trip.
       </p>
     );
   },
   sections: [
     {
       name: "Stops",
-      description: "Each stop counts as soon as you unlock its route, even before your first trip.",
       items: [
         stop("Pharloom Bay", 1116208),
         stop("Twin Isles", 1116230),
@@ -82,19 +82,6 @@ export const seaswimmer: TrackableCategory = {
           "DiscoveredLocation_Armada",
           "Return the Lodestone to Meego. This route leads through the Dauntilus and counts even after the final battle."
         ),
-      ],
-    },
-    {
-      name: "Decoration",
-      items: [
-        {
-          name: "Bright Shells",
-          whichAct: 2,
-          completionDetails:
-            "Free Boatbug with the Brig Key, then score at least 50 in her Flinnskipper game in Pharloom Bay. Hang the shells inside the Seaswimmer.",
-          parsingInfo: { type: "flag", internalId: "SubmersibleInstalledShells" },
-          mapLink: mapGenie(1117082),
-        },
       ],
     },
   ],

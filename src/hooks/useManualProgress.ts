@@ -17,12 +17,17 @@ function load(): ManualProgress {
   try {
     const stored = JSON.parse(localStorage.getItem(storageKey) ?? "null");
     if (!stored || typeof stored !== "object") return fallback;
+    const collected = new Set<ItemPath>(
+      Array.isArray(stored.collected) ? stored.collected.filter((path: unknown) => typeof path === "string") : []
+    );
+    // Keep checks made before Bright Shells moved from Seaswimmer to Mementos.
+    if (collected.delete("Seaswimmer.Decoration.act_2.Bright Shells")) {
+      collected.add("Mementos.default.act_2.Bright Shells");
+    }
     return {
       active: stored.active === true,
       gameMode: stored.gameMode === "steelSoul" ? "steelSoul" : "classic",
-      collected: new Set(
-        Array.isArray(stored.collected) ? stored.collected.filter((path: unknown) => typeof path === "string") : []
-      ),
+      collected,
     };
   } catch {
     return fallback;

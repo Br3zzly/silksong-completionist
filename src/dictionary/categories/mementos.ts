@@ -4,10 +4,18 @@ import type { TrackableCategory } from "../types";
 export const mementos: TrackableCategory = {
   name: "Mementos",
   description:
-    "Personal keepsakes and tokens of remembrance from various characters and places throughout Pharloom. These are only tracked once they're placed in your Bellhome.",
+    "Personal keepsakes and tokens of remembrance from across Pharloom. Mementos count only once you place them in your Bellhome or Seaswimmer.",
   sections: [
     {
       items: [
+        {
+          name: "Bright Shells",
+          whichAct: 2,
+          completionDetails:
+            "Free Boatbug with the Brig Key, then score at least 50 in her Flinnskipper game in Pharloom Bay. Hang the shells inside the Seaswimmer.",
+          parsingInfo: { type: "flag", internalId: "SubmersibleInstalledShells" },
+          mapLink: mapGenie(1117082),
+        },
         {
           name: "Grey Memento",
           whichAct: 3,

@@ -119,15 +119,25 @@ it("counts Seaswimmer routes only after acquiring the vessel and keeps the final
   expect(complete.allItems["Sea of Sorrow"]).toBeUndefined();
 });
 
-it("tracks installing Bright Shells separately from earning them and from unlocking stops", () => {
-  const earned = { UnlockedBaySubmersible: true, BoatbugGaveGameReward: true };
-  const before = progress(earned).allItems.Seaswimmer;
-  const after = progress({ ...earned, SubmersibleInstalledShells: true }).allItems.Seaswimmer;
-  expect(before.sections.Decoration.act_2["Bright Shells"].saveMeta?.unlocked).toBe(false);
-  expect(after.sections.Decoration.act_2["Bright Shells"].saveMeta?.unlocked).toBe(true);
-  expect(categoryProgress(before, false, false)).toBe("4 / 11");
-  expect(categoryProgress(after, false, false)).toBe("4 / 11");
-  expect(categoryProgress(after, false, true)).toBe("11");
+it("counts Bright Shells as the tenth memento only after installation in the Seaswimmer", () => {
+  const earned = {
+    UnlockedBaySubmersible: true,
+    BoatbugGaveGameReward: true,
+    MementosDeposited: { savedData: [{ Name: "Grey Memento", Data: { IsDeposited: true } }] },
+  };
+  const before = progress(earned);
+  const after = progress({ ...earned, SubmersibleInstalledShells: true });
+  const shells = "Mementos.default.act_2.Bright Shells";
+  expect(before.missingItemPaths).toContain(shells);
+  expect(after.completedItemPaths).toContain(shells);
+  expect(after.missingItemPaths).not.toContain(shells);
+  expect(categoryProgress(before.allItems.Mementos, false, false)).toBe("1 / 10");
+  expect(categoryProgress(after.allItems.Mementos, false, false)).toBe("2 / 10");
+  expect(categoryProgress(after.allItems.Mementos, false, true)).toBe("10");
+  expect(Object.keys(after.allItems.Seaswimmer.sections)).toEqual(["Stops"]);
+  expect(categoryProgress(before.allItems.Seaswimmer, false, false)).toBe("4 / 11");
+  expect(categoryProgress(after.allItems.Seaswimmer, false, false)).toBe("4 / 11");
+  expect(after.totalCompletedPercent).toBe(before.totalCompletedPercent);
 });
 
 it("keeps the equipment checklist separate from the 60 species and groups the Linecaster catches together", () => {

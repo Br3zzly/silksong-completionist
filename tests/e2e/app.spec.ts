@@ -315,6 +315,7 @@ test("Sea of Sorrow save data drives the missing list, map and journal", async (
   await expect(tab("Reelbugs")).toContainText("1 / 60");
   await expect(tab("Sea of Sorrow")).toHaveCount(0);
   await expect(tab("Seaswimmer")).toContainText("5 / 11");
+  await expect(tab("Mementos")).toContainText("1 / 10");
   await tab("Seaswimmer").click();
   const boss = page.getByText("Plasmalax", { exact: true });
   const location = page.getByText("beneath the laboratory on Gamorga", { exact: true });
@@ -331,6 +332,9 @@ test("Sea of Sorrow save data drives the missing list, map and journal", async (
   await expect(page.getByText("Bright Shells", { exact: true })).toHaveCount(0);
   await expect(page.getByText("Gamorga", { exact: true })).toHaveCount(0);
   await expect(page.getByText("Drowned Depths", { exact: true })).toBeVisible();
+  await tab("Mementos").click();
+  await expect(page.getByText(/place them in your Bellhome or Seaswimmer/)).toBeVisible();
+  await expect(page.getByText("Bright Shells", { exact: true })).toHaveCount(0);
   await tab("Tools").click();
   await expect(page.getByText("Saltpillo", { exact: true })).toHaveCount(0);
   const pearl = page.getByRole("row").filter({ hasText: "Deep Pearl" });
@@ -367,6 +371,9 @@ test("Sea of Sorrow save data drives the missing list, map and journal", async (
   await page.getByRole("button", { name: "Showing missing items" }).click();
   const slig = page.getByRole("row").filter({ has: page.getByAltText("Slig", { exact: true }) });
   await expect(slig.getByAltText("Completed Entry Ring")).toBeVisible();
+  await tab("Mementos").click();
+  const shells = page.getByRole("row").filter({ hasText: "Bright Shells" });
+  await expect(shells.getByAltText("Collected", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Showing all items" }).click();
   await tab("Hunter's Journal").click();
   const squib = page.getByRole("row").filter({ hasText: "Watch the water around Pharloom Bay" });
