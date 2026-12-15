@@ -72,7 +72,8 @@ export const relics: TrackableCategory = {
         },
         {
           name: "Weaver Effigy · The Slab",
-          whichAct: 1,
+          whichAct: 2,
+          prereqs: ["Key of Apostate"],
           completionDetails: "The Slab (Bottom-right): Held by a corpse.",
           parsingInfo: { type: "relic", internalId: "Weaver Totem Slab_Bottom" },
           mapLink: "https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=479034",
